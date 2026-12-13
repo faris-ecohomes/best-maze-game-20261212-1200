@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanterns Before the Flood — light the gate, outrun the water</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="brand">
+    <h1>Lanterns Before the Flood</h1>
+    <p id="tagline">Collect every sun-lantern, unlock the exit gate, escape before the water takes the maze.</p>
+  </div>
+  <ol id="chain" aria-label="How a run works">
+    <li id="chain-lanterns" class="chain-step active"><span class="chain-num">1</span><span id="chain-lanterns-text">LANTERNS 0/3</span></li>
+    <li class="chain-arrow" aria-hidden="true">&#8594;</li>
+    <li id="chain-gate" class="chain-step"><span class="chain-num">2</span><span id="chain-gate-text">GATE LOCKED</span></li>
+    <li class="chain-arrow" aria-hidden="true">&#8594;</li>
+    <li id="chain-exit" class="chain-step"><span class="chain-num">3</span><span id="chain-exit-text">EXIT BEFORE FLOOD</span></li>
+  </ol>
+</header>
+
+<main id="stage">
+  <section id="maze-wrap">
+    <canvas id="maze" width="872" height="588"></canvas>
+    <div id="banner" hidden>
+      <h2 id="banner-title">The gate swings open!</h2>
+      <p id="banner-body"></p>
+      <button id="banner-button" type="button">Next maze</button>
+    </div>
+    <div id="toast" hidden></div>
+  </section>
+
+  <aside id="panel">
+    <div id="level-line">
+      <span id="level-name">Level 1 · Canal Steps</span>
+      <span id="level-dots" role="group" aria-label="Choose a level"></span>
+    </div>
+
+    <div id="stats">
+      <div class="stat"><span class="stat-label">TIME LEFT</span><span class="stat-value" id="stat-time">1:15</span></div>
+      <div class="stat"><span class="stat-label">STEPS</span><span class="stat-value" id="stat-steps">0</span></div>
+      <div class="stat"><span class="stat-label">SCORE</span><span class="stat-value" id="stat-score">0</span></div>
+      <div class="stat"><span class="stat-label">MAP FILLED</span><span class="stat-value" id="stat-map">0%</span></div>
+    </div>
+
+    <div id="flood-box">
+      <div id="flood-label"><span>FLOOD RISING</span><span id="flood-pct">0%</span></div>
+      <div id="flood-track"><div id="flood-fill"></div></div>
+    </div>
+
+    <figure id="map-box">
+      <canvas id="minimap" width="316" height="238"></canvas>
+      <figcaption id="map-caption">Your map fills in as you walk — gold dots are lanterns, the arch is the exit.</figcaption>
+    </figure>
+
+    <p id="objective">Follow the moth-compass to the nearest lantern.</p>
+
+    <div id="buttons">
+      <button id="btn-restart" type="button">Restart maze (R)</button>
+      <button id="btn-sound" type="button">Sound: on (M)</button>
+    </div>
+
+    <ul id="legend">
+      <li><b>WASD / arrows</b> walk &nbsp;·&nbsp; <b>click a corridor</b> to path-walk there</li>
+      <li><b>Gold lantern</b> lights the map &nbsp;·&nbsp; <b>oil flask</b> +8 seconds</li>
+      <li>Flooded tiles slow you down. A wrong turn costs water-time.</li>
+    </ul>
+  </aside>
+</main>
+
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
