@@ -66,7 +66,7 @@ class FloodGame {
     this.particles = [];
     this.compassAngle = null;
     this.toastUntil = 0;
-    this.revealAround(this.start.x, this.start.y, 2.7);
+    this.revealAround(this.start.x, this.start.y, 3.1);
     this.hideBanner();
     this.syncLevelDots();
     this.updateHud(true);
@@ -102,7 +102,9 @@ class FloodGame {
   }
 
   isFlooded(x, y) {
-    return y > this.rows - 1 - this.flood * this.rows * 0.92;
+    // Water climbs the bottom 55% of rows over a run; the timer, not the
+    // waterline, is what finally takes the maze.
+    return y > this.rows - 1 - this.flood * this.rows * 0.55;
   }
 
   burst(x, y, color, count = 22) {
@@ -169,7 +171,7 @@ class FloodGame {
     this.score = Math.max(0, this.score - SCORE.stepCost);
     this.trail.push({ x, y });
     if (this.trail.length > 900) this.trail.splice(0, 200);
-    this.revealAround(x, y, 2.7);
+    this.revealAround(x, y, 3.1);
     sound.step(this.isFlooded(x, y));
 
     const lantern = this.lanterns.find((l) => !l.lit && l.x === x && l.y === y);
@@ -198,7 +200,7 @@ class FloodGame {
   lightLantern(lantern) {
     lantern.lit = true;
     this.score += SCORE.lantern;
-    this.revealAround(lantern.x, lantern.y, 3.4);
+    this.revealAround(lantern.x, lantern.y, 3.9);
     this.burst(lantern.x, lantern.y, "#ffc95e", 30);
     sound.lanternLit(this.litCount());
     if (this.litCount() === this.lanterns.length) {
@@ -447,7 +449,7 @@ function walkPathTo(target) {
     game.player.y = step.y;
     game.steps++;
     game.trail.push({ x: step.x, y: step.y });
-    game.revealAround(step.x, step.y, 2.7);
+    game.revealAround(step.x, step.y, 3.1);
     const lantern = game.lanterns.find((l) => !l.lit && l.x === step.x && l.y === step.y);
     if (lantern) game.lightLantern(lantern);
     const flask = game.flasks.find((f) => !f.taken && f.x === step.x && f.y === step.y);
@@ -470,10 +472,10 @@ function stageShot(name) {
     walkPathTo(order[0]);
     walkPathTo(order[1]);
     const towardThird = findPath(game.grid, { x: game.player.x, y: game.player.y }, order[2]);
-    const partial = towardThird[Math.floor(towardThird.length * 0.55)];
+    const partial = towardThird[Math.floor(towardThird.length * 0.78)];
     walkPathTo(partial);
-    game.timeLeft = 47;
-    game.flood = 1 - 47 / game.cfg.seconds;
+    game.timeLeft = 52;
+    game.flood = 1 - 52 / game.cfg.seconds;
     game.score = 1240;
     game.setObjective("One lantern still dark — the moth points onward, the flood is at your heels.");
   } else if (name === "deep") {
@@ -508,6 +510,14 @@ function stageShot(name) {
   } else {
     return;
   }
+  const mothTarget = game.gateOpen
+    ? game.exit
+    : game.lanterns.filter((l) => !l.lit)
+        .sort((a, b) => dist2(a, game.player) - dist2(b, game.player))[0];
+  game.compassAngle = mothTarget
+    ? Math.atan2(mothTarget.y - game.player.py, mothTarget.x - game.player.px)
+    : null;
+  game.particles = []; // let pickup sparks settle before the shutter
   game.updateHud(true);
   $("toast").hidden = true;
 }

@@ -8,7 +8,7 @@ body {
     linear-gradient(160deg, #0d1b2e 0%, #10283d 55%, #0a1626 100%);
   color: #f3e7cf;
   min-height: 100vh;
-  padding: 14px 18px 16px;
+  padding: 10px 18px 12px;
   overflow-x: hidden;
 }
 
@@ -22,7 +22,7 @@ body {
 }
 
 #brand h1 {
-  font-size: 34px;
+  font-size: 31px;
   letter-spacing: 0.4px;
   color: #ffd98a;
   text-shadow: 0 2px 0 #6b4310, 0 4px 18px rgba(255, 178, 64, 0.35);
@@ -152,8 +152,8 @@ body {
   flex: 0 0 348px;
   display: flex;
   flex-direction: column;
-  gap: 11px;
-  padding: 14px 16px;
+  gap: 8px;
+  padding: 12px 16px;
   border: 3px solid #6d5426;
   border-radius: 14px;
   background: linear-gradient(180deg, rgba(24, 46, 68, 0.95), rgba(13, 30, 48, 0.95));
@@ -203,7 +203,7 @@ body {
   color: #8fb0c9;
 }
 
-.stat-value { font-size: 27px; font-weight: bold; color: #fff3d6; line-height: 1.15; }
+.stat-value { font-size: 24px; font-weight: bold; color: #fff3d6; line-height: 1.12; }
 #stat-time.danger { color: #ff8a7a; animation: pulse 0.7s infinite alternate; }
 @keyframes pulse { from { opacity: 1; } to { opacity: 0.55; } }
 
@@ -246,11 +246,10 @@ body {
 #map-caption { font-size: 13.5px; font-style: italic; color: #b9cbdc; margin-top: 5px; line-height: 1.35; }
 
 #objective {
-  font-size: 17px;
-  line-height: 1.4;
+  font-size: 15.5px;
+  line-height: 1.35;
   color: #ffe9bb;
-  min-height: 48px;
-  padding: 9px 12px;
+  padding: 8px 12px;
   border-left: 4px solid #ffb340;
   background: rgba(255, 179, 64, 0.09);
   border-radius: 0 10px 10px 0;
@@ -271,5 +270,5 @@ body {
 }
 #buttons button:hover { border-color: #ffb340; color: #ffe3a6; }
 
-#legend { list-style: none; font-size: 14px; line-height: 1.55; color: #a9c0d4; }
+#legend { list-style: none; font-size: 13px; line-height: 1.45; color: #a9c0d4; }
 #legend b { color: #ffd98a; }

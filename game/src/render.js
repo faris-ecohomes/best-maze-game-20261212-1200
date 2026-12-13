@@ -28,11 +28,14 @@ export function mazeGeometry(width, height, cols, rows) {
 
 function paintFloorTile(ctx, px, py, t, x, y, seed, dim) {
   const v = tileHash(x, y, seed);
-  const warm = 196 + Math.floor(v * 34);
-  ctx.fillStyle = dim ? `rgb(${warm - 62},${warm - 88},${warm - 118})` : `rgb(${warm},${warm - 38},${warm - 104})`;
-  roundRect(ctx, px + 1, py + 1, t - 2, t - 2, Math.min(6, t * 0.18));
+  const warm = 226 + Math.floor(v * 26);
+  const shade = dim ? 0.84 : 1;
+  ctx.fillStyle = `rgb(${Math.floor(warm * shade)},${Math.floor((warm - 42) * shade)},${Math.floor((warm - 118) * shade)})`;
+  ctx.fillRect(px, py, t + 0.5, t + 0.5);
+  roundRect(ctx, px + 1.5, py + 1.5, t - 3, t - 3, Math.min(5, t * 0.15));
+  ctx.fillStyle = dim ? "rgba(255,244,214,0.10)" : "rgba(255,248,224,0.20)";
   ctx.fill();
-  ctx.strokeStyle = dim ? "rgba(70,58,40,0.5)" : "rgba(122,92,52,0.55)";
+  ctx.strokeStyle = dim ? "rgba(96,74,42,0.45)" : "rgba(140,104,56,0.5)";
   ctx.lineWidth = 1;
   ctx.stroke();
   if (v > 0.55) {
@@ -54,11 +57,12 @@ function paintFloorTile(ctx, px, py, t, x, y, seed, dim) {
 function paintWallTile(ctx, px, py, t, x, y, seed, dim) {
   const v = tileHash(x * 3 + 1, y * 5 + 2, seed);
   const lift = Math.max(3, t * 0.16);
-  ctx.fillStyle = dim ? "#12283c" : "#17364c";
+  ctx.fillStyle = dim ? "#0d2436" : "#123044";
+  ctx.fillRect(px, py, t + 0.5, t + 0.5);
   roundRect(ctx, px, py + lift, t, t - lift, 4);
   ctx.fill();
-  const top = dim ? 52 + v * 16 : 74 + v * 26;
-  ctx.fillStyle = `rgb(${Math.floor(top * 0.55)},${Math.floor(top * 1.25)},${Math.floor(top * 1.35)})`;
+  const top = dim ? 40 + v * 14 : 52 + v * 20;
+  ctx.fillStyle = `rgb(${Math.floor(top * 0.5)},${Math.floor(top * 1.3)},${Math.floor(top * 1.42)})`;
   roundRect(ctx, px + 1, py, t - 2, t - lift, 5);
   ctx.fill();
   ctx.fillStyle = "rgba(255,255,255,0.10)";
@@ -117,18 +121,21 @@ function paintLantern(ctx, cx, cy, t, lit, now) {
   ctx.moveTo(cx, cy + t * 0.42);
   ctx.lineTo(cx, cy - t * 0.05);
   ctx.stroke();
-  if (lit) glow(ctx, cx, cy - t * 0.18 + bob, t * 2.1, "rgba(255,190,70,0.42)");
-  else glow(ctx, cx, cy - t * 0.18 + bob, t * 1.25, "rgba(255,190,70,0.30)");
+  if (lit) glow(ctx, cx, cy - t * 0.18 + bob, t * 2.3, "rgba(255,190,70,0.55)");
+  else glow(ctx, cx, cy - t * 0.18 + bob, t * 1.4, "rgba(255,190,70,0.38)");
   ctx.fillStyle = "#2c2110";
-  roundRect(ctx, cx - t * 0.2, cy - t * 0.44 + bob, t * 0.4, t * 0.52, t * 0.1);
+  roundRect(ctx, cx - t * 0.24, cy - t * 0.5 + bob, t * 0.48, t * 0.62, t * 0.12);
   ctx.fill();
-  const flame = ctx.createRadialGradient(cx, cy - t * 0.18 + bob, 0, cx, cy - t * 0.18 + bob, t * 0.2);
+  ctx.strokeStyle = lit ? "#57c98a" : "#ffb340";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  const flame = ctx.createRadialGradient(cx, cy - t * 0.19 + bob, 0, cx, cy - t * 0.19 + bob, t * 0.26);
   flame.addColorStop(0, "#fff7d6");
   flame.addColorStop(0.55, "#ffc95e");
   flame.addColorStop(1, "#f07d12");
   ctx.fillStyle = flame;
   ctx.beginPath();
-  ctx.ellipse(cx, cy - t * 0.18 + bob, t * 0.13, t * 0.19, 0, 0, Math.PI * 2);
+  ctx.ellipse(cx, cy - t * 0.19 + bob, t * 0.17, t * 0.25, 0, 0, Math.PI * 2);
   ctx.fill();
   if (!lit) {
     ctx.strokeStyle = `rgba(255,201,94,${0.65 + 0.35 * Math.sin(now / 260)})`;
@@ -314,8 +321,8 @@ export function paintMaze(ctx, width, height, state, now) {
 
   // Golden trail of everywhere the keeper has walked this run.
   if (state.trail.length > 1) {
-    ctx.strokeStyle = "rgba(255,190,70,0.55)";
-    ctx.lineWidth = Math.max(2.5, t * 0.14);
+    ctx.strokeStyle = "rgba(255,170,30,0.85)";
+    ctx.lineWidth = Math.max(3.5, t * 0.2);
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     ctx.setLineDash([1, Math.max(7, t * 0.42)]);
@@ -369,10 +376,10 @@ export function paintMaze(ctx, width, height, state, now) {
 
   // Flood water over the drowned rows, with a wavy living edge.
   if (state.flood > 0.01) {
-    const waterTop = oy + rows * t - state.flood * rows * t * 0.92;
+    const waterTop = oy + rows * t - state.flood * rows * t * 0.55;
     const grad = ctx.createLinearGradient(0, waterTop, 0, oy + rows * t);
-    grad.addColorStop(0, "rgba(70,182,232,0.34)");
-    grad.addColorStop(1, "rgba(16,90,150,0.62)");
+    grad.addColorStop(0, "rgba(70,182,232,0.26)");
+    grad.addColorStop(1, "rgba(16,90,150,0.50)");
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.moveTo(ox, oy + rows * t);
@@ -410,7 +417,7 @@ export function paintMaze(ctx, width, height, state, now) {
 
   const pcx = ox + (state.player.px + 0.5) * t;
   const pcy = oy + (state.player.py + 0.5) * t;
-  paintKeeper(ctx, pcx, pcy, t, state.player.face, state.player.moving, now);
+  paintKeeper(ctx, pcx, pcy, t * 1.22, state.player.face, state.player.moving, now);
   if (state.compassAngle !== null && state.phase === "playing") {
     paintCompassMoth(ctx, pcx, pcy - t * 0.3, state.compassAngle, now);
   }
@@ -449,8 +456,8 @@ export function paintMinimap(ctx, width, height, state) {
   }
   // Flood shading on the map too, so the drowned rows read at a glance.
   if (state.flood > 0.01) {
-    const waterTop = oy + rows * t - state.flood * rows * t * 0.92;
-    ctx.fillStyle = "rgba(46,150,220,0.45)";
+    const waterTop = oy + rows * t - state.flood * rows * t * 0.55;
+    ctx.fillStyle = "rgba(46,150,220,0.42)";
     ctx.fillRect(ox, waterTop, cols * t, oy + rows * t - waterTop);
   }
   const dot = (x, y, color, r) => {
